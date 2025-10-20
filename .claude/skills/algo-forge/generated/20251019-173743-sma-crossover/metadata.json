@@ -1,0 +1,25 @@
+{
+  "generated_at": "2025-10-19T17:37:43",
+  "strategy_name": "SMA_Crossover",
+  "description": "Classic momentum strategy using 50-day and 200-day Simple Moving Average crossover",
+  "symbol": "SPY",
+  "date_range": {
+    "start": "2020-01-01",
+    "end": "2023-12-31"
+  },
+  "indicators_used": [
+    "SMA_50",
+    "SMA_200"
+  ],
+  "strategy_type": "momentum",
+  "parameters": {
+    "fast_period": 50,
+    "slow_period": 200
+  },
+  "backtest_config": {
+    "initial_capital": 100000,
+    "commission": 0.001,
+    "slippage": 0.0005,
+    "position_size": 0.95
+  }
+}

@@ -1,0 +1,11 @@
+pandas>=2.0.0
+numpy>=1.24.0
+yfinance>=0.2.28
+pyarrow>=21.0.0
+
+# Technical Analysis Libraries
+TA-Lib>=0.4.28  # Professional technical indicators (requires: brew install ta-lib on macOS)
+ta>=0.11.0      # Pure-Python alternative if TA-Lib installation fails
+
+# Additional utilities
+scipy>=1.11.0

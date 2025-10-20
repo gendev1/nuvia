@@ -1,0 +1,11 @@
+{
+  "strategy_name": "Statistical Arbitrage Pairs Trading",
+  "pairs_tested": 19,
+  "pairs_selected": 2,
+  "test_period": "2020-01-01 to 2024-12-31",
+  "entry_threshold": 2.0,
+  "stop_loss_threshold": 3.5,
+  "max_active_pairs": 3,
+  "max_holding_days": 30,
+  "generated_at": "2025-10-19T21:27:17.835720"
+}

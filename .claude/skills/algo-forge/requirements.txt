@@ -1,0 +1,33 @@
+# Core Data Science Libraries
+pandas>=2.0.0
+numpy>=1.24.0
+
+# Technical Analysis
+TA-Lib>=0.4.28  # Advanced technical indicators (requires binary installation)
+ta>=0.11.0      # Alternative pure-Python TA library
+
+# Statistical & Time Series Analysis
+statsmodels>=0.14.0     # Statistical models, ARIMA, GARCH
+prophet>=1.1.5          # Facebook's time series forecasting
+scipy>=1.11.0           # Scientific computing
+
+# Machine Learning
+scikit-learn>=1.3.0     # ML algorithms
+xgboost>=2.0.0          # Gradient boosting
+
+# Backtesting & Portfolio
+backtrader>=1.9.78      # Professional backtesting framework
+PyPortfolioOpt>=1.5.5   # Portfolio optimization
+
+# Visualization
+matplotlib>=3.7.0
+seaborn>=0.12.0
+plotly>=5.17.0          # Interactive plots
+
+# Performance & Utilities
+numba>=0.58.0           # JIT compilation for speed
+joblib>=1.3.0           # Parallel processing
+tqdm>=4.66.0            # Progress bars
+
+# Data Quality
+pyarrow>=14.0.0         # Fast data I/O

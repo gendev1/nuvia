@@ -1,0 +1,11 @@
+# This directory stores promoted algorithms
+
+Algorithms that pass evaluation criteria are promoted here as first-class skills.
+
+Each promoted skill gets its own directory with:
+  - SKILL.md              # Skill definition (makes it usable as a Claude Code skill)
+  - README.md             # Documentation
+  - strategy.py           # Strategy implementation
+  - backtest.py           # Example backtest
+  - evaluation.md         # Performance report
+  - promotion_metadata.json  # Promotion history

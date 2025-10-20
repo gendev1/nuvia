@@ -1,0 +1,58 @@
+{
+  "name": "Volatility-Filtered Mean Reversion",
+  "type": "mean_reversion",
+  "description": "Mean reversion strategy that only trades during high volatility regimes, staying in cash during low volatility periods",
+  "created_at": "2025-10-19T22:27:15",
+  "hypothesis": "Mean reversion works best in HIGH volatility environments. By filtering for elevated volatility, we should capture profitable mean-reverting periods while avoiding losses during trending/low-volatility regimes",
+  "learning_from": [
+    "Adaptive Multi-Regime Portfolio: Mean reversion component was profitable (+$6,797)",
+    "Adaptive Multi-Regime Portfolio: Trending component lost money due to poor filters",
+    "Pairs Trading: Statistical validation is critical before trading"
+  ],
+  "parameters": {
+    "symbol": "SPY",
+    "test_period": {
+      "start": "2020-01-01",
+      "end": "2024-12-31"
+    },
+    "volatility_regime": {
+      "hv_period": 20,
+      "hv_ma_period": 100,
+      "high_vol_multiplier": 1.5
+    },
+    "mean_reversion_signals": {
+      "bollinger_period": 20,
+      "bollinger_std": 2.0,
+      "rsi_period": 14,
+      "rsi_buy_threshold": 30,
+      "rsi_sell_threshold": 70
+    },
+    "position_management": {
+      "position_size": 1.0,
+      "stop_loss_pct": 0.07,
+      "circuit_breaker_drawdown": 0.20,
+      "circuit_breaker_recovery_days": 20
+    },
+    "data_requirements": {
+      "indicators": ["BBands", "RSI"]
+    }
+  },
+  "statistical_validation": {
+    "adf_test": "Test SPY returns for mean reversion",
+    "half_life": "Calculate mean reversion speed",
+    "regime_analysis": "Verify high vol = mean reversion behavior"
+  },
+  "success_criteria": {
+    "sharpe_ratio": "> 1.5",
+    "max_drawdown": "< 15%",
+    "total_return": "> 20%",
+    "outperform_spy": "On risk-adjusted basis"
+  },
+  "deliverables": [
+    "Volatility regime classification over time",
+    "Performance in HIGH VOL vs LOW VOL regimes separately",
+    "Comparison: Strategy vs always-trading mean reversion vs buy-and-hold",
+    "Statistical tests: t-test, p-value for significance",
+    "Analysis: Does volatility filtering improve performance?"
+  ]
+}

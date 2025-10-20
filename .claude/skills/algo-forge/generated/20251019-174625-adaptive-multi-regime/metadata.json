@@ -1,0 +1,61 @@
+{
+  "generated_at": "2025-10-19T17:46:25",
+  "strategy_name": "Adaptive_Multi_Regime_Portfolio",
+  "description": "Sophisticated regime-adaptive trading system for SPY/QQQ/IWM portfolio with dynamic allocation and risk management",
+  "symbols": ["SPY", "QQQ", "IWM"],
+  "date_range": {
+    "start": "2020-01-01",
+    "end": "2024-12-31"
+  },
+  "indicators_used": [
+    "SMA_20",
+    "SMA_50",
+    "SMA_200",
+    "RSI",
+    "BBands",
+    "ATR"
+  ],
+  "strategy_type": "multi_regime_adaptive",
+  "regimes": {
+    "trending_up": {
+      "detection": "SMA_50 > SMA_200 and ATR_normalized < threshold",
+      "strategy": "momentum",
+      "allocation": {"SPY": 0.40, "QQQ": 0.40, "IWM": 0.20},
+      "entry": "price > SMA_20 and RSI < 70",
+      "exit": "price < SMA_20 or RSI > 70"
+    },
+    "trending_down": {
+      "detection": "SMA_50 < SMA_200 and ATR_normalized < threshold",
+      "strategy": "inverse_momentum",
+      "allocation": {"SPY": 0.60, "QQQ": 0.30, "IWM": 0.10},
+      "entry": "price < SMA_20 and RSI > 30",
+      "exit": "price > SMA_20 or RSI < 30 or drawdown > 15%"
+    },
+    "mean_reverting": {
+      "detection": "BB_width_percentile > 80 or ATR_normalized > threshold",
+      "strategy": "bollinger_mean_reversion",
+      "allocation": {"SPY": 0.33, "QQQ": 0.33, "IWM": 0.34},
+      "entry": "price < BB_lower and RSI < 30 or price > BB_upper and RSI > 70",
+      "exit": "price crosses BB_middle"
+    }
+  },
+  "risk_management": {
+    "max_portfolio_drawdown": 0.20,
+    "per_position_stop_loss": 0.05,
+    "volatility_scaling": "ATR_based",
+    "rebalance_frequency": "weekly",
+    "regime_persistence": 5
+  },
+  "backtest_config": {
+    "initial_capital": 100000,
+    "commission": 0.001,
+    "slippage": 0.0005
+  },
+  "benchmark": "SPY_buy_and_hold",
+  "evaluation_criteria": {
+    "sharpe_ratio": "> 1.5",
+    "max_drawdown": "< 20%",
+    "win_rate": "> 55%",
+    "promotion_threshold": 70
+  }
+}

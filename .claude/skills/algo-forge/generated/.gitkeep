@@ -1,0 +1,10 @@
+# This directory stores generated algorithms
+
+Each algorithm gets its own subdirectory with format:
+{timestamp}-{name}/
+  - strategy.py       # The algorithm implementation
+  - backtest.py       # Test harness
+  - metadata.json     # Request context and parameters
+  - results.json      # Backtest results
+  - evaluation.json   # Performance evaluation
+  - evaluation.md     # Human-readable report
